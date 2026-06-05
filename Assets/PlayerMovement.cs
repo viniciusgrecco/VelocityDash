@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -16,5 +17,11 @@ public class PlayerMovement : MonoBehaviour
         float v = Input.GetAxis("Vertical");
         Vector3 movement = new Vector3(h, 0f, v);
         rb.linearVelocity = new Vector3(movement.x * speed, rb.linearVelocity.y, movement.z * speed);
+    }
+
+    void Update()
+    {
+        if (transform.position.y < -5f)
+            SceneManager.LoadScene("GameOver");
     }
 }
