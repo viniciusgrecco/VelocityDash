@@ -15,8 +15,11 @@ public class PlayerMovement : MonoBehaviour
     {
         float h = Input.GetAxis("Horizontal");
         float v = Input.GetAxis("Vertical");
-        Vector3 movement = new Vector3(h, 0f, v);
-        rb.linearVelocity = new Vector3(movement.x * speed, rb.linearVelocity.y, movement.z * speed);
+
+        Vector2 joy = MobileJoystick.Direction;
+        if (joy.sqrMagnitude > 0.01f) { h = joy.x; v = joy.y; }
+
+        rb.linearVelocity = new Vector3(h * speed, rb.linearVelocity.y, v * speed);
     }
 
     void Update()
